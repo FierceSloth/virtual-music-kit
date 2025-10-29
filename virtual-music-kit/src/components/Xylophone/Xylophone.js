@@ -1,13 +1,13 @@
 import Component from '../../utils/component';
 
 export const XylophoneKeys = [
-  { note: 'Q', className: ['key--red'], color: 'red', hz: 261.63, code: 'KeyQ' },
-  { note: 'W', className: ['key--orange'], color: 'orange', hz: 293.66, code: 'KeyW' },
-  { note: 'E', className: ['key--yellow'], color: 'yellow', hz: 329.63, code: 'KeyE' },
-  { note: 'R', className: ['key--green'], color: 'green', hz: 349.23, code: 'KeyR' },
-  { note: 'T', className: ['key--lightblue'], color: 'lightblue', hz: 392.0, code: 'KeyT' },
-  { note: 'Y', className: ['key--blue'], color: 'blue', hz: 440.0, code: 'KeyY' },
-  { note: 'U', className: ['key--blueviolet'], color: 'blueviolet', hz: 493.88, code: 'KeyU' },
+  { note: 'Q', className: ['key--1'], color: 'red', hz: 261.63, code: 'KeyQ' },
+  { note: 'W', className: ['key--2'], color: 'orange', hz: 293.66, code: 'KeyW' },
+  { note: 'E', className: ['key--3'], color: 'yellow', hz: 329.63, code: 'KeyE' },
+  { note: 'R', className: ['key--4'], color: 'green', hz: 349.23, code: 'KeyR' },
+  { note: 'T', className: ['key--5'], color: 'lightblue', hz: 392.0, code: 'KeyT' },
+  { note: 'Y', className: ['key--6'], color: 'blue', hz: 440.0, code: 'KeyY' },
+  { note: 'U', className: ['key--7'], color: 'blueviolet', hz: 493.88, code: 'KeyU' },
 ];
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
