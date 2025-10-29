@@ -1,7 +1,7 @@
 import './styles/style.scss';
 
 import Component from './utils/component';
-import Xylophone from './components/Xylophone';
+import Xylophone from './components/Xylophone/Xylophone';
 
 const container = new Component({ className: 'container' });
 document.body.append(container.node);

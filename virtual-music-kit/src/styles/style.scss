@@ -1,9 +1,4 @@
-html {
-  background-color: brown;
+@import './reset';
 
-  body {
-    background-color: black;
-    width: 500px;
-    height: 500px;
-  }
-}
+@import '../components/Xylophone/xylophone';
+@import '../components/Inputs/input';
