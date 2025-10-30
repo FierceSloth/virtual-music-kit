@@ -9,7 +9,11 @@
 .key {
   width: 5vw;
   height: 60vh;
-  box-shadow: 2px -6px 0px 0px #d3d3d3;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  padding-top: 15px;
+  box-shadow: 2px -6px 0px 0px #d3d3d3d5;
   transition: all 0.2s;
 
   &.active {
@@ -19,6 +23,11 @@
 
   &:hover {
     border: 3px solid rgba(0, 0, 0, 0.529);
+  }
+
+  p {
+    font-size: 20px;
+    color: #000000;
   }
 }
 

@@ -1,5 +1,4 @@
-@import './reset';
-@import './main';
+@use './reset';
+@use './main';
 
-@import '../components/Xylophone/xylophone';
-@import '../components/Inputs/input';
+@use '../components/Xylophone/xylophone';

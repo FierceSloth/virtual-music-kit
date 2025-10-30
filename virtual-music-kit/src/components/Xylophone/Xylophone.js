@@ -26,10 +26,8 @@ function playNote(hz) {
   gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
 
-  if (isEnd.value) {
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.6);
-  }
+  osc.start();
+  osc.stop(audioCtx.currentTime + 0.6);
 }
 
 class XylophoneKey extends Component {
@@ -63,12 +61,12 @@ class XylophoneKey extends Component {
       if (event.code === code && !event.repeat && isEnd.value) {
         playNote(hz);
         isEnd.value = false;
-        this.toggleClass('active');
+        this.toggleClass('active'); 
 
         setTimeout(() => {
           isEnd.value = true;
           this.toggleClass('active');
-        }, 200);
+        }, 300);
       }
     });
   }
