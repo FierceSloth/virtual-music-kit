@@ -1,6 +1,7 @@
 import Component from '../../utils/component';
+import Button from '../Button/button';
 
-export const XylophoneKeys = [
+const XylophoneKeys = [
   { note: 'Q', className: ['key--1'], color: 'red', hz: 261.63, code: 'KeyQ' },
   { note: 'W', className: ['key--2'], color: 'orange', hz: 293.66, code: 'KeyW' },
   { note: 'E', className: ['key--3'], color: 'yellow', hz: 329.63, code: 'KeyE' },
@@ -9,6 +10,8 @@ export const XylophoneKeys = [
   { note: 'Y', className: ['key--6'], color: 'blue', hz: 440.0, code: 'KeyY' },
   { note: 'U', className: ['key--7'], color: 'blueviolet', hz: 493.88, code: 'KeyU' },
 ];
+
+export let usedKeys = [];
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let isEnd = { value: true };
@@ -37,6 +40,9 @@ class XylophoneKey extends Component {
       className: ['key', ...className],
     });
 
+    this.code = code;
+    usedKeys.push(this.code);
+
     this.node.style.backgroundColor = color;
 
     const noteText = new Component({
@@ -44,7 +50,13 @@ class XylophoneKey extends Component {
       className: 'noteText',
       text: note,
     });
+    const editBtn = new Button({
+      purpose: 'edit',
+      keyData: this,
+    });
+
     this.append(noteText);
+    this.append(editBtn);
 
     this.addListener('click', () => {
       playNote(hz);
@@ -58,10 +70,10 @@ class XylophoneKey extends Component {
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.code === code && !event.repeat && isEnd.value) {
+      if (event.code === this.code && !event.repeat && isEnd.value) {
         playNote(hz);
         isEnd.value = false;
-        this.toggleClass('active'); 
+        this.toggleClass('active');
 
         setTimeout(() => {
           isEnd.value = true;

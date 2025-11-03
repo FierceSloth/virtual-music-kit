@@ -4,30 +4,43 @@
   justify-content: center;
   align-items: end;
   gap: 10px;
+
+  @media (max-width: 500px) {
+    gap: 2px;
+  }
 }
 
 .key {
+  position: relative;
   width: 5vw;
   height: 60vh;
   display: flex;
-  justify-content: center;
-  align-items: start;
-  padding-top: 15px;
-  box-shadow: 2px -6px 0px 0px #d3d3d3d5;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
   transition: all 0.2s;
 
   &.active {
-    box-shadow: 0px 0px 0px 0px #afafaf;
     transform: translateY(15px);
   }
 
   &:hover {
     border: 3px solid rgba(0, 0, 0, 0.529);
+    border-bottom: 0;
   }
 
   p {
     font-size: 20px;
     color: #000000;
+  }
+
+  @media (max-width: 1000px) {
+    width: 10vw;
+  }
+
+  @media (max-width: 500px) {
+    width: 20vw;
   }
 }
 
