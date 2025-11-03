@@ -12,7 +12,7 @@ const XylophoneKeys = [
   { note: 'U', className: ['key--7'], color: 'blueviolet', hz: 493.88, code: 'KeyU' },
 ];
 
-let usedKeys = [];
+let usedKeys = {};
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let isEnd = { value: true };
@@ -42,7 +42,9 @@ class XylophoneKey extends Component {
     });
 
     this.code = code;
-    usedKeys.push(this.code);
+    this.hz = hz;
+    usedKeys[this.code] = this.hz;
+    this.node.dataset.code = this.code;
 
     this.node.style.backgroundColor = color;
 
@@ -71,6 +73,8 @@ class XylophoneKey extends Component {
     });
 
     document.addEventListener('keydown', (event) => {
+      this.node.dataset.code = this.code;
+
       const isPopupOpen = popup.node.classList.contains('show');
       if (isPopupOpen) return;
 
@@ -103,3 +107,4 @@ class Xylophone extends Component {
 
 export default Xylophone;
 export { usedKeys };
+export { playNote };

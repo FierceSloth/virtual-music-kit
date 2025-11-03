@@ -1,6 +1,7 @@
 import Component from '../../utils/component';
 import { popup } from '../../main';
 import { usedKeys } from '../Xylophone/Xylophone';
+import { playNote } from '../Xylophone/Xylophone';
 
 export default class Button extends Component {
   constructor({ purpose = 'edit', className = [], text = '', keyData }) {
@@ -20,16 +21,15 @@ export default class Button extends Component {
         popupKey.textContent = keyData.code.replace('Key', '').toUpperCase();
 
         const handleKey = (e) => {
-          if (!e.code.startsWith('Key') || usedKeys.includes(e.code)) {
+          if (!e.code.startsWith('Key') || usedKeys[e.code]) {
             popup.toggleClass('error');
             setTimeout(() => {
               popup.toggleClass('error');
               document.addEventListener('keydown', handleKey, { once: true });
             }, 200);
           } else {
-            const prevCode = keyData.code;
-            usedKeys.splice(usedKeys.indexOf(prevCode), 1);
-            usedKeys.push(e.code);
+            delete usedKeys[keyData.code];
+            usedKeys[e.code] = keyData.hz;
 
             keyData.code = e.code;
 
@@ -54,6 +54,43 @@ export default class Button extends Component {
         document.removeEventListener('keydown', handleKey);
         document.addEventListener('keydown', handleKey, { once: true });
       });
+    }
+
+    if (purpose === 'submit') {
+      const handle = () => {
+        document.body.style.pointerEvents = 'none';
+        const blockKeys = (e) => e.stopPropagation();
+        document.addEventListener('keydown', blockKeys, true);
+        document.querySelector('h1').textContent = 'Playing🎶'
+        // block all interaction
+
+        const keys = keyData.node.value.toUpperCase().split('');
+        let index = 0;
+
+        keys.forEach((letter) => {
+          const hz = usedKeys[`Key${letter}`];
+          if (!hz) return;
+
+          const keyNode = document.querySelector(`[data-code="Key${letter}"]`);
+          setTimeout(() => {
+            keyNode.classList.add('active');
+            setTimeout(() => keyNode.classList.remove('active'), 400);
+
+            playNote(hz);
+          }, index * 500);
+
+          index += 1;
+        });
+
+        setTimeout(() => {
+          document.body.style.pointerEvents = 'auto';
+          document.removeEventListener('keydown', blockKeys, true);
+          document.querySelector('h1').textContent = 'Virtual Xylophone'
+        }, index * 500);
+      };
+
+      this.node.removeEventListener('click', handle);
+      this.node.addEventListener('click', handle);
     }
   }
 }

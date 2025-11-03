@@ -1,12 +1,17 @@
 import Component from '../../utils/component';
+import Button from '../Button/button';
 
 export default class Input extends Component {
-  constructor({ className, type = 'text' }) {
+  constructor({ type = 'text' }) {
     super({
-      tag: 'input',
-      className: ['input', ...className],
+      className: 'form-container',
     });
 
-    this.setAttribute('type', type);
+    const input = new Component({tag: 'input', className: 'input'});
+    const submit = new Button({purpose: 'submit', text: 'play', className: ['submit'], keyData: input});
+    input.setAttribute('type', type);
+    input.setAttribute('maxlength', '14');
+
+    this.appendChildren([input, submit])
   }
 }
