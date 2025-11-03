@@ -14,29 +14,44 @@ export default class Button extends Component {
       this.node.classList.add('edit');
 
       this.addListener('click', () => {
+        this.node.blur();
         popup.togglePopUp();
+        const popupKey = document.querySelector('.popup-key');
+        popupKey.textContent = keyData.code.replace('Key', '').toUpperCase();
 
         const handleKey = (e) => {
           if (!e.code.startsWith('Key') || usedKeys.includes(e.code)) {
-            // Todo: complete error ui design
+            popup.toggleClass('error');
+            setTimeout(() => {
+              popup.toggleClass('error');
+              document.addEventListener('keydown', handleKey, { once: true });
+            }, 200);
           } else {
             const prevCode = keyData.code;
             usedKeys.splice(usedKeys.indexOf(prevCode), 1);
             usedKeys.push(e.code);
-  
+
             keyData.code = e.code;
-            // Todo: сделать коммит функциональности переназначения клавиш
-  
+
             const newKeyText = e.code.replace('Key', '').toUpperCase();
             const noteText = keyData.node.querySelector('.noteText');
-  
-            if (noteText) noteText.textContent = newKeyText;
-  
-            popup.togglePopUp();
-            document.removeEventListener('keydown', handleKey);
+            popupKey.textContent = newKeyText;
+
+            document.addEventListener(
+              'keydown',
+              (event) => {
+                if (event.code === 'Enter') {
+                  noteText.textContent = newKeyText;
+                  popup.togglePopUp();
+                  document.removeEventListener('keydown', handleKey);
+                }
+              },
+              { once: true }
+            );
           }
         };
 
+        document.removeEventListener('keydown', handleKey);
         document.addEventListener('keydown', handleKey, { once: true });
       });
     }

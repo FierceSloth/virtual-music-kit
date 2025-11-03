@@ -24,6 +24,6 @@ const xylophone = new Xylophone();
 
 // ================= PopUp =====================
 
-export const popup = new Popup({text: 'Press any key'});
+export const popup = new Popup({text: '🎹 Press a letter key, then Enter to confirm 🎶'});
 
 container.appendChildren([title, mainGif, xylophone, popup]);

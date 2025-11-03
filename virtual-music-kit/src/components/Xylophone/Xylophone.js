@@ -1,3 +1,4 @@
+import { popup } from '../../main';
 import Component from '../../utils/component';
 import Button from '../Button/button';
 
@@ -11,7 +12,7 @@ const XylophoneKeys = [
   { note: 'U', className: ['key--7'], color: 'blueviolet', hz: 493.88, code: 'KeyU' },
 ];
 
-export let usedKeys = [];
+let usedKeys = [];
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let isEnd = { value: true };
@@ -70,6 +71,9 @@ class XylophoneKey extends Component {
     });
 
     document.addEventListener('keydown', (event) => {
+      const isPopupOpen = popup.node.classList.contains('show');
+      if (isPopupOpen) return;
+
       if (event.code === this.code && !event.repeat && isEnd.value) {
         playNote(hz);
         isEnd.value = false;
@@ -98,3 +102,4 @@ class Xylophone extends Component {
 }
 
 export default Xylophone;
+export { usedKeys };

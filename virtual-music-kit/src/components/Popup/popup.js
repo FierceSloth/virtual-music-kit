@@ -1,7 +1,7 @@
 import Component from '../../utils/component';
 
 export default class Popup extends Component {
-  constructor({text = ''}) {
+  constructor({text = '', key = '...'}) {
     super({
       className: 'popup-overlay',
       text: '',
@@ -13,7 +13,7 @@ export default class Popup extends Component {
     });
     const textKey = new Component({
       className: ['popup-text', 'popup-key'],
-      text: '...',
+      text: key,
     });
 
     this.appendChildren([mainText, textKey]);

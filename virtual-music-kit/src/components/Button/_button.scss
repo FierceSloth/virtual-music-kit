@@ -1,8 +1,13 @@
 .button {
-  background-color: #ffffff;
+
 }
 
 .edit {
+  background-image: url('/svg/edit.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: invert(12%) sepia(0%) saturate(366%) hue-rotate(254deg) brightness(103%) contrast(86%);
+  fill: #2e2e2e;
   width: 25px;
   height: 25px;
 }
