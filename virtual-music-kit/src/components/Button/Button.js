@@ -1,7 +1,7 @@
 import Component from '../../utils/component';
-import { popup } from '../../main';
 import { usedKeys } from '../Xylophone/Xylophone';
 import { playNote } from '../Xylophone/Xylophone';
+import { popup } from '../../main';
 
 export default class Button extends Component {
   constructor({ purpose = 'edit', className = [], text = '', keyData }) {
@@ -61,7 +61,7 @@ export default class Button extends Component {
         document.body.style.pointerEvents = 'none';
         const blockKeys = (e) => e.stopPropagation();
         document.addEventListener('keydown', blockKeys, true);
-        document.querySelector('h1').textContent = 'Playing🎶'
+        document.querySelector('h1').textContent = 'Playing🎶';
         // block all interaction
 
         const keys = keyData.node.value.toUpperCase().split('');
@@ -85,7 +85,7 @@ export default class Button extends Component {
         setTimeout(() => {
           document.body.style.pointerEvents = 'auto';
           document.removeEventListener('keydown', blockKeys, true);
-          document.querySelector('h1').textContent = 'Virtual Xylophone'
+          document.querySelector('h1').textContent = 'Virtual Xylophone';
         }, index * 500);
       };
 

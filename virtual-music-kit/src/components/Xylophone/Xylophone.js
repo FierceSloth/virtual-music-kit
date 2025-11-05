@@ -1,6 +1,6 @@
-import { popup } from '../../main';
 import Component from '../../utils/component';
 import Button from '../Button/button';
+import { popup } from '../../main';
 
 const XylophoneKeys = [
   { note: 'Q', className: ['key--1'], color: 'red', hz: 261.63, code: 'KeyQ' },
@@ -62,14 +62,16 @@ class XylophoneKey extends Component {
     this.append(editBtn);
 
     this.addListener('click', () => {
-      playNote(hz);
-      isEnd.value = false;
-      this.toggleClass('active');
-
-      setTimeout(() => {
-        isEnd.value = true;
+      if (isEnd.value) {
+        playNote(hz);
+        isEnd.value = false;
         this.toggleClass('active');
-      }, 300);
+
+        setTimeout(() => {
+          isEnd.value = true;
+          this.toggleClass('active');
+        }, 300);
+      }
     });
 
     document.addEventListener('keydown', (event) => {

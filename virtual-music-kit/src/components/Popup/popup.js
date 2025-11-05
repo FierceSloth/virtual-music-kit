@@ -1,7 +1,7 @@
 import Component from '../../utils/component';
 
 export default class Popup extends Component {
-  constructor({text = '', key = '...'}) {
+  constructor({ text = '', key = '...' }) {
     super({
       className: 'popup-overlay',
       text: '',

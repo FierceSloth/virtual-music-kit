@@ -10,13 +10,15 @@
     "lint": "eslint virtual-music-kit/src",
     "lint:fix": "eslint virtual-music-kit/src --fix",
     "format": "prettier --write virtual-music-kit/src",
-    "test": "npm run format && npm run lint:fix && npm run lint"
+    "test": "npm run format && npm run lint:fix && npm run lint",
+    "deploy": "gh-pages -d dist -b gh-pages -a"
   },
   "devDependencies": {
     "@eslint/js": "^9.38.0",
     "eslint": "^9.38.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.4",
+    "gh-pages": "^6.3.0",
     "globals": "^16.4.0",
     "prettier": "^3.6.2",
     "sass": "^1.93.2",
