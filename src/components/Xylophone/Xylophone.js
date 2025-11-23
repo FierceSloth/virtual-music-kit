@@ -15,7 +15,6 @@ const XylophoneKeys = [
 let usedKeys = {};
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-let isEnd = { value: true };
 
 function playNote(hz) {
   const osc = audioCtx.createOscillator();
@@ -62,16 +61,12 @@ class XylophoneKey extends Component {
     this.append(editBtn);
 
     this.addListener('click', () => {
-      if (isEnd.value) {
-        playNote(hz);
-        isEnd.value = false;
-        this.toggleClass('active');
+      playNote(hz);
+      this.toggleClass('active');
 
-        setTimeout(() => {
-          isEnd.value = true;
-          this.toggleClass('active');
-        }, 300);
-      }
+      setTimeout(() => {
+        this.toggleClass('active');
+      }, 300);
     });
 
     document.addEventListener('keydown', (event) => {
@@ -80,13 +75,11 @@ class XylophoneKey extends Component {
       const isPopupOpen = popup.node.classList.contains('show');
       if (isPopupOpen) return;
 
-      if (event.code === this.code && !event.repeat && isEnd.value) {
+      if (event.code === this.code && !event.repeat) {
         playNote(hz);
-        isEnd.value = false;
         this.toggleClass('active');
 
         setTimeout(() => {
-          isEnd.value = true;
           this.toggleClass('active');
         }, 300);
       }
